@@ -1,0 +1,168 @@
+/* 草木染助手浮窗按钮 - 布谷头像版 */
+.bugu-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #fff;
+  padding: 0;
+  border: 3px solid #fff;
+  box-shadow:
+    0 8px 24px rgba(42, 36, 27, 0.18),
+    0 2px 6px rgba(42, 36, 27, 0.08);
+  cursor: pointer;
+  z-index: 998; /* 比 SDK 弹窗 zIndex:999 略低，避免遮挡对话窗 */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: visible;
+}
+
+.bugu-fab:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow:
+    0 14px 32px rgba(42, 36, 27, 0.22),
+    0 4px 10px rgba(42, 36, 27, 0.1);
+}
+
+.bugu-fab:active {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* 外圈涟漪动画 */
+.bugu-fab__ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(107, 142, 78, 0.4);
+  animation: buguPulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.bugu-fab__ring::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid rgba(217, 164, 65, 0.28);
+  animation: buguPulse 2.4s ease-in-out 0.6s infinite;
+}
+@keyframes buguPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* 布谷头像 */
+.bugu-fab__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  background: #F5F0E8;
+}
+
+/* 右上角在线小点 */
+.bugu-fab__dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-plant, #6B8E4E);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 0 rgba(107, 142, 78, 0.6);
+  animation: buguDotPulse 2s infinite;
+}
+@keyframes buguDotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(107, 142, 78, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(107, 142, 78, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(107, 142, 78, 0); }
+}
+
+/* tooltip 气泡提示 */
+.bugu-fab__tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: #2A241B;
+  color: #F5F0E8;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-family: var(--font-serif, Georgia, serif);
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(42, 36, 27, 0.2);
+}
+.bugu-fab__tooltip::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-left-color: #2A241B;
+}
+
+.bugu-fab:hover .bugu-fab__tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* 打开对话时按钮样式切换 */
+.bugu-fab.is-open .bugu-fab__ring {
+  animation: none;
+  opacity: 0;
+}
+.bugu-fab.is-open .bugu-fab__img {
+  filter: brightness(0.9);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .bugu-fab {
+    bottom: 18px;
+    right: 18px;
+    width: 58px;
+    height: 58px;
+  }
+  .bugu-fab__tooltip {
+    display: none;
+  }
+}
+
+/* ===== 对话框标题栏章鱼 logo 覆盖层（兜底） ===== */
+.bugu-header-mask {
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  animation: buguMaskFade 0.3s ease;
+}
+.bugu-header-mask img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+@keyframes buguMaskFade {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}

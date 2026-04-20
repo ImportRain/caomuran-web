@@ -1,0 +1,230 @@
+/* ========================================
+   全局基础样式 - 草木染主题
+   主色：植物绿 #6B8E4E / 大地棕 #8B6F47 / 米白 #F5F0E8
+   辅助：靛蓝 #3A5F7D / 茜红 #B33A3A / 栀黄 #D9A441
+   ======================================== */
+
+:root {
+  --color-plant: #6B8E4E;
+  --color-plant-dark: #55733E;
+  --color-plant-light: #A3BC82;
+  --color-earth: #8B6F47;
+  --color-earth-dark: #6B5538;
+  --color-paper: #F5F0E8;
+  --color-paper-deep: #EAE2D0;
+  --color-indigo: #3A5F7D;
+  --color-madder: #B33A3A;
+  --color-gardenia: #D9A441;
+
+  --color-ink: #2A241B;
+  --color-ink-soft: #5A4F40;
+  --color-ink-mute: #8A8170;
+
+  --color-line: #D8CFBC;
+  --color-line-soft: #E8E0CD;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 2px 8px rgba(42, 36, 27, 0.06);
+  --shadow-md: 0 8px 24px rgba(42, 36, 27, 0.08);
+  --shadow-lg: 0 20px 60px rgba(42, 36, 27, 0.12);
+
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong',
+    'SimSun', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Microsoft YaHei', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+  --container-max: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  letter-spacing: 0.02em;
+  margin: 0 0 0.4em;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+}
+h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+}
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1em;
+  color: var(--color-ink-soft);
+}
+
+a {
+  color: var(--color-plant-dark);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: var(--color-madder);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-main {
+  flex: 1;
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 统一 Section 骨架 */
+.section {
+  padding: 80px 0;
+}
+.section-alt {
+  background: linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-deep) 100%);
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.section-head .eyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--color-plant-dark);
+  padding: 4px 14px;
+  border: 1px solid var(--color-plant-light);
+  border-radius: 999px;
+  margin-bottom: 16px;
+  background: rgba(107, 142, 78, 0.06);
+}
+.section-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+.section-head p.lead {
+  max-width: 640px;
+  margin: 8px auto 0;
+  color: var(--color-ink-soft);
+}
+
+/* 通用按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background: var(--color-plant);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--color-plant-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  color: #fff;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-line);
+}
+.btn-ghost:hover {
+  border-color: var(--color-plant);
+  color: var(--color-plant-dark);
+}
+
+/* 卡片通用 */
+.card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--color-line-soft);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-earth);
+  border-radius: 4px;
+  opacity: 0.5;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper-deep);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .section {
+    padding: 56px 0;
+  }
+  .container {
+    padding: 0 18px;
+  }
+}

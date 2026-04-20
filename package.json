@@ -1,0 +1,21 @@
+{
+  "name": "caomuran-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "非遗草木染主题网页平台 - 集成 Coze 智能体浮窗",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  }
+}

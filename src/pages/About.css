@@ -1,0 +1,219 @@
+.page-hero--about {
+  background: linear-gradient(
+    180deg,
+    var(--color-paper) 0%,
+    rgba(217, 164, 65, 0.1) 100%
+  );
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.about-card {
+  background: #fff;
+  padding: 40px 36px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line-soft);
+  position: relative;
+  overflow: hidden;
+}
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-plant) 0%,
+    var(--color-indigo) 100%
+  );
+}
+.about-card .eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  color: var(--color-plant-dark);
+  padding: 4px 14px;
+  border: 1px solid var(--color-plant-light);
+  border-radius: 999px;
+  margin-bottom: 14px;
+  background: rgba(107, 142, 78, 0.06);
+}
+.about-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+.about-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+.about-card ul li {
+  padding: 10px 0;
+  font-size: 0.92rem;
+  color: var(--color-ink-soft);
+  border-bottom: 1px dashed var(--color-line);
+}
+.about-card ul li:last-child {
+  border-bottom: none;
+}
+
+.about-card--contact::before {
+  background: linear-gradient(
+    90deg,
+    var(--color-gardenia) 0%,
+    var(--color-madder) 100%
+  );
+}
+.about-card--contact .eyebrow {
+  color: var(--color-madder);
+  border-color: rgba(179, 58, 58, 0.3);
+  background: rgba(179, 58, 58, 0.06);
+}
+
+.contact-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--color-line);
+  gap: 12px;
+}
+.contact-item:last-of-type {
+  border-bottom: none;
+}
+.contact-item strong {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.contact-item span {
+  color: var(--color-ink-soft);
+}
+
+.contact-note {
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: rgba(217, 164, 65, 0.1);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--color-earth-dark);
+  border-left: 3px solid var(--color-gardenia);
+}
+
+/* Partners */
+.partners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.partner {
+  background: #fff;
+  padding: 22px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-line-soft);
+  text-align: center;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  letter-spacing: 0.1em;
+  transition: all 0.3s;
+}
+.partner:hover {
+  border-color: var(--color-plant);
+  color: var(--color-plant-dark);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* FAQ */
+.faqs {
+  max-width: 800px;
+  margin: 0 auto 32px;
+}
+.faq {
+  background: #fff;
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: all 0.25s;
+}
+.faq[open] {
+  border-color: var(--color-plant-light);
+  box-shadow: var(--shadow-sm);
+}
+.faq summary {
+  list-style: none;
+  padding: 18px 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  font-size: 1rem;
+  position: relative;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '+';
+  position: absolute;
+  right: 24px;
+  font-size: 1.4rem;
+  color: var(--color-ink-mute);
+  transition: transform 0.25s;
+}
+.faq[open] summary::after {
+  content: '−';
+  color: var(--color-madder);
+}
+.faq summary span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-plant);
+  color: #fff;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+.faq__body {
+  padding: 0 24px 20px 66px;
+  color: var(--color-ink-soft);
+  line-height: 1.9;
+  font-size: 0.94rem;
+}
+
+.about-tip {
+  text-align: center;
+  padding: 20px 28px;
+  background: linear-gradient(
+    120deg,
+    rgba(58, 95, 125, 0.08) 0%,
+    rgba(107, 142, 78, 0.08) 100%
+  );
+  border-radius: var(--radius-md);
+  color: var(--color-ink-soft);
+  font-size: 0.95rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.about-tip strong {
+  color: var(--color-indigo);
+  margin-right: 8px;
+}
+
+@media (max-width: 880px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-item {
+    grid-template-columns: 100px 1fr;
+  }
+}
